@@ -1,0 +1,492 @@
+:root {
+    --bg-color: #020510;
+    --cyan: #00d4ff;
+    --purple: #b44dff;
+    --pink: #ff2d78;
+    --text-main: #ffffff;
+    --text-muted: #a0a5cc;
+    --glow-cyan: 0 0 10px #00d4ff, 0 0 20px #00d4ff;
+    --glow-purple: 0 0 10px #b44dff, 0 0 20px #b44dff;
+    --glow-pink: 0 0 10px #ff2d78, 0 0 20px #ff2d78;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    cursor: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* Custom Cursor */
+#cursor-dot, #cursor-circle {
+    position: fixed;
+    top: 0; left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+}
+#cursor-dot {
+    width: 8px; height: 8px;
+    background-color: var(--cyan);
+    box-shadow: var(--glow-cyan);
+    transition: width 0.2s, height 0.2s;
+}
+#cursor-circle {
+    width: 40px; height: 40px;
+    border: 2px solid var(--purple);
+    box-shadow: 0 0 10px var(--purple) inset, 0 0 10px var(--purple);
+    transition: transform 0.1s ease-out, width 0.2s, height 0.2s;
+}
+
+/* Twinkling Stars Background */
+.stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    background: transparent;
+}
+
+.stars::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 130px 80px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 160px 120px, #ffffff, rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: twinkle 5s infinite linear;
+    opacity: 0.5;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.3; transform: translateY(0); }
+    50% { opacity: 0.8; }
+    100% { opacity: 0.3; transform: translateY(-50px); }
+}
+
+/* Header and Tabs */
+header {
+    padding: 20px 0;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(2, 5, 16, 0.8);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cyan);
+    text-shadow: var(--glow-cyan);
+    margin-bottom: 20px;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 0 20px;
+}
+
+button.tab-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 2px solid transparent;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+button.tab-btn:hover {
+    color: var(--text-main);
+    border-color: var(--purple);
+    box-shadow: var(--glow-purple);
+}
+
+button.tab-btn.active {
+    color: var(--bg-color);
+    background-color: var(--cyan);
+    border-color: var(--cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+/* Main Content Container */
+main {
+    flex-grow: 1;
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+section {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 1. Solar System Canvas */
+#solar-system-container {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.1);
+}
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+#planet-info {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 300px;
+    background: rgba(2, 5, 16, 0.9);
+    border: 1px solid var(--pink);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: var(--glow-pink);
+    display: none;
+    backdrop-filter: blur(5px);
+    font-family: 'Cairo', sans-serif;
+    pointer-events: none;
+}
+#planet-info h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--pink);
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 45, 120, 0.3);
+    padding-bottom: 5px;
+}
+#planet-info p {
+    margin: 5px 0;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+#planet-info span {
+    color: var(--cyan);
+    font-weight: bold;
+}
+
+/* 2. Journey Simulator */
+.journey-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid var(--purple);
+    box-shadow: var(--glow-purple);
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+.journey-panel select {
+    width: 100%;
+    max-width: 400px;
+    padding: 15px;
+    font-size: 1.2rem;
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg-color);
+    color: var(--text-main);
+    border: 2px solid var(--cyan);
+    border-radius: 10px;
+    outline: none;
+    margin-bottom: 30px;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+    transition: all 0.3s;
+    cursor: none;
+}
+.journey-panel select:focus {
+    box-shadow: var(--glow-cyan);
+}
+.launch-btn {
+    background: transparent;
+    color: var(--pink);
+    border: 2px solid var(--pink);
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    font-family: 'Orbitron', sans-serif;
+    border-radius: 50px;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 2;
+}
+.launch-btn:hover {
+    background: var(--pink);
+    color: var(--bg-color);
+    box-shadow: var(--glow-pink);
+}
+
+.rocket-animation {
+    position: absolute;
+    font-size: 4rem;
+    left: -100px;
+    bottom: 20px;
+    z-index: 1;
+    transition: transform 3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    opacity: 0;
+}
+.rocket-animation.fly {
+    opacity: 1;
+    transform: translate(calc(100vw + 100px), -100px);
+}
+
+#journey-results {
+    margin-top: 40px;
+    display: none;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    text-align: right;
+}
+.result-card {
+    background: rgba(0, 212, 255, 0.1);
+    border-left: 4px solid var(--cyan);
+    padding: 20px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+.result-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--glow-cyan);
+}
+.result-card h4 {
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+.result-card p {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cyan);
+    font-family: 'Orbitron', sans-serif;
+}
+.result-fact {
+    grid-column: 1 / -1;
+    background: rgba(180, 77, 255, 0.1);
+    border-left-color: var(--purple);
+}
+.result-fact p {
+    font-size: 1.2rem;
+    color: var(--text-main);
+    font-family: 'Cairo', sans-serif;
+}
+
+/* 3. Planet Comparison */
+.comparison-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+.planet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+}
+.planet-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid transparent;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.3s;
+}
+.planet-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+.planet-card.selected {
+    border-color: var(--cyan);
+    box-shadow: var(--glow-cyan);
+    background: rgba(0, 212, 255, 0.1);
+}
+.planet-card .planet-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+}
+
+.chart-container {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid var(--purple);
+    min-height: 300px;
+}
+.chart-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.chart-label {
+    width: 120px;
+    font-weight: bold;
+    color: var(--text-main);
+}
+.chart-bar-wrapper {
+    flex-grow: 1;
+    background: rgba(255, 255, 255, 0.05);
+    height: 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+}
+.chart-bar {
+    height: 100%;
+    width: 0;
+    border-radius: 15px;
+    transition: width 1s cubic-bezier(0.25, 0.1, 0.25, 1);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 15px;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    text-shadow: 1px 1px 2px #000;
+}
+
+/* 4. Space Quiz */
+.quiz-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid var(--pink);
+    box-shadow: 0 0 20px rgba(255, 45, 120, 0.2);
+}
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 15px;
+}
+.quiz-progress-bar {
+    flex-grow: 1;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    margin: 0 20px;
+    overflow: hidden;
+}
+.quiz-progress-fill {
+    height: 100%;
+    background: var(--pink);
+    width: 0%;
+    transition: width 0.3s;
+    box-shadow: var(--glow-pink);
+}
+.quiz-question {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
+.quiz-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+.quiz-option {
+    background: rgba(2, 5, 16, 0.8);
+    border: 2px solid var(--purple);
+    padding: 15px 20px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    color: var(--text-main);
+    transition: all 0.3s;
+    text-align: right;
+    font-family: 'Cairo', sans-serif;
+}
+.quiz-option:hover {
+    background: rgba(180, 77, 255, 0.2);
+    box-shadow: var(--glow-purple);
+}
+.quiz-option.correct {
+    border-color: #00ff88;
+    background: rgba(0, 255, 136, 0.2);
+    box-shadow: 0 0 15px #00ff88;
+}
+.quiz-option.wrong {
+    border-color: #ff3333;
+    background: rgba(255, 51, 51, 0.2);
+    box-shadow: 0 0 15px #ff3333;
+}
+.quiz-result {
+    display: none;
+    text-align: center;
+}
+.quiz-result h2 {
+    font-size: 3rem;
+    color: var(--cyan);
+    text-shadow: var(--glow-cyan);
+    margin-bottom: 20px;
+    font-family: 'Orbitron', sans-serif;
+}
+.restart-btn {
+    background: var(--purple);
+    color: #fff;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    margin-top: 30px;
+    box-shadow: var(--glow-purple);
+    transition: all 0.3s;
+}
+.restart-btn:hover {
+    transform: scale(1.05);
+    background: #c77dff;
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: 1.8rem; }
+    nav { gap: 10px; }
+    button.tab-btn { padding: 8px 15px; font-size: 0.9rem; }
+    #solar-system-container { height: 400px; }
+    .rocket-animation { font-size: 3rem; }
+}
